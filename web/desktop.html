@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SnapBridge · Penerima</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span class="logo"><i></i><i></i></span>SnapBridge</div>
+  <span class="platform">Penerima Windows</span>
+  <button class="plain end" id="quit">Keluar</button>
+</div></header>
+<main class="wrap" id="main">
+  <div class="intro"><div><div class="eyebrow">TRANSFER LOKAL</div><h1>Dari HP ke PC</h1></div>
+    <span class="status" id="status">Memuat</span></div>
+  <div class="columns">
+    <section class="card sender">
+      <div id="ready">
+        <div class="scene" aria-hidden="true">
+          <svg viewBox="0 0 310 176" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="150" cy="88" r="77" stroke="#98ceb9" stroke-dasharray="2 7"/>
+            <g stroke="#113c3b" stroke-width="4">
+            <path d="M184 122v19m26-18v18m-42 1h57"/>
+            <rect x="106" y="28" width="176" height="98" rx="10" fill="#fff"/>
+            <rect x="116" y="38" width="156" height="78" rx="4" stroke="none" fill="#d2f1dc"/>
+            <path d="m116 97 42-37 38 35 31-20 45 31v10H116Z" fill="#80cfaa" stroke="none"/>
+            <circle cx="242" cy="57" r="10" fill="#f5bc57" stroke="none"/>
+            <g transform="rotate(-10 70 100)"><rect x="34" y="42" width="70" height="115" rx="13" fill="#fff"/>
+            <rect x="41" y="52" width="56" height="92" rx="6" fill="#143c3b" stroke="none"/>
+            <path d="M58 65h-5v6m27-6h5v6M53 126v6h5m22 0h5v-6" stroke="#c3f4ad" stroke-width="2"/>
+            <circle cx="69" cy="99" r="10" stroke="#c3f4ad" stroke-width="3"/></g>
+            </g><path d="M99 104c33 0 44-35 80-35" stroke="#123f36" stroke-width="3" stroke-dasharray="4 6"/>
+            <g fill="#113c3b"><rect x="171" y="49" width="44" height="44" rx="14"/></g>
+            <path d="M183 71h20l-8-8m8 8-8 8" stroke="#d8fd99" stroke-width="3"/>
+          </svg>
+        </div>
+        <h2>Hubungkan HP</h2>
+        <p>Gunakan Wi-Fi tepercaya yang sama. Transfer lokal ini tidak terenkripsi.</p>
+        <details id="options"><summary>Alamat IPv4 PC</summary>
+          <label for="ip">Pilih alamat adaptor Wi-Fi atau hotspot</label><input id="ip" autocomplete="off" inputmode="decimal" placeholder="192.168.1.12">
+        </details>
+        <button class="primary full" id="start">Buat kode QR <b>→</b></button>
+      </div>
+      <div id="link" hidden>
+        <div id="qr" aria-label="Kode QR sekali pakai"></div>
+        <h2 id="linkTitle">Pindai dengan kamera HP</h2>
+        <p id="hint">Buka tautan di browser HP. Gunakan Wi-Fi yang sama.</p>
+        <div class="time" id="time"></div><p class="mono" id="host"></p>
+        <label id="autoRow" hidden><input id="autoPhoto" type="checkbox">Salin otomatis foto baru ke clipboard selama sesi ini</label>
+        <button class="outline full" id="stop">Putuskan sesi</button>
+      </div>
+    </section>
+    <section class="card inbox">
+      <div class="head"><h2>Kotak masuk <span class="counter" id="count">0</span></h2>
+        <button id="clear" class="plain end" hidden>Bersihkan</button></div>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 80 80" width="82" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-width="2.5">
+          <rect x="2" y="2" width="76" height="76" rx="26" fill="#eff4f2"/>
+          <g stroke="#72908b"><path d="M19 43l7-16h28l7 16v12H19z" fill="#fff"/><path d="M19 43h14l3 5h8l3-5h14"/>
+          <path d="M40 18v19m-6-6 6 6 6-6" stroke="#11775b"/></g>
+        </svg>
+        <h3>Belum ada kiriman</h3><p>Foto dan teks yang kamu kirim akan muncul di sini. Pilih Salin untuk menempelkannya dengan Ctrl + V.</p>
+      </div>
+      <div id="items"></div>
+      <p class="foot">Disimpan sementara di memori PC hingga 30 menit. Maksimal 8 item atau 64 MiB.</p>
+    </section>
+  </div>
+  <p class="note">Buka halaman ini selama transfer. Gunakan Keluar untuk menghentikan aplikasi dan menghapus kotak masuk.</p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="viewer"><div class="head"><strong>Pratinjau</strong><button id="close" class="plain end">Tutup ×</button></div><div id="content"></div></dialog>
+</body></html>
